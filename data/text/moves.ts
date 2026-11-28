@@ -7553,7 +7553,7 @@ export const MovesText: {[k: string]: MoveText} = {
 		desc: "Has a 30% chance to misfire, which doubles this move's base power.",
 		shortDesc: "Has a 30% chance to have doubled base power.",
 
-		activate: "  ...but Luigi misfired!",
+		activate: "  ...but [POKEMON] misfired!",
 	},
 	superjump: {
 		name: "Super Jump",
