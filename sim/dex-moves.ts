@@ -290,7 +290,7 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
-	readonly name: string;
+	name: string;
 	readonly effectType: 'Move';
 	readonly id: ID;
 	num: number;

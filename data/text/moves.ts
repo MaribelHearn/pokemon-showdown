@@ -7686,7 +7686,7 @@ export const MovesText: {[k: string]: MoveText} = {
 	},
 	goldencookie: {
 		name: "Golden Cookie",
-		shortDesc: "Clicks a Golden Cookie for a random positive effect.",
+		shortDesc: "Clicks a cookie for a random effect.",
 	},
 	blab: {
 		name: "blab",

@@ -22904,7 +22904,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "Golden Cookie",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: {mirror: 1},
 		target: "self",
 		type: "Normal",
 		secondary: null,
@@ -22916,10 +22916,12 @@ export const Moves: {[moveid: string]: MoveData} = {
 					this.actions.useMove('blab', target);
 				}
 				else if (rng < 50.1) {
-					this.actions.useMove(move.hit > 1 ? 'ruin2' : 'ruin', target);
+					this.actions.useMove('ruin', target);
+					this.actions.useMove('ruin2', target);
 				}
 				else {
-					this.actions.useMove(move.hit > 1 ? 'clot2' : 'clot', target);
+					this.actions.useMove('clot', target);
+					this.actions.useMove('clot2', target);
 				}
 			}
 			else { // Grandma
@@ -22937,10 +22939,10 @@ export const Moves: {[moveid: string]: MoveData} = {
 		onModifyType(move, pokemon) {
 			if (pokemon.species.name === 'Grandmatriarch') {
 				move.type = 'Poison';
-				move.category = 'Physical';
+				move.name = 'Wrath Cookie';
 			} else {
 				move.type = 'Normal';
-				move.category = 'Status';
+				move.name = 'Golden Cookie';
 			}
 		},
 	},
@@ -23290,7 +23292,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		basePower: 0,
 		category: "Status",
 		name: "blab",
-		pp: 1,
+		pp: 7,
 		priority: 0,
 		flags: {},
 		target: "self",
@@ -23308,7 +23310,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "Ruin",
 		pp: 1,
 		priority: 0,
-		flags: {},
+		flags: {protect: 1, mirror: 1},
 		target: "normal",
 		type: "Poison",
 		secondary: {
@@ -23326,7 +23328,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "Ruin",
 		pp: 1,
 		priority: 0,
-		flags: {},
+		flags: {protect: 1, mirror: 1},
 		target: "normal",
 		type: "Poison",
 		secondary: {
@@ -23344,7 +23346,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "Clot",
 		pp: 1,
 		priority: 0,
-		flags: {},
+		flags: {protect: 1, mirror: 1},
 		target: "normal",
 		type: "Poison",
 		secondary: {
@@ -23362,7 +23364,7 @@ export const Moves: {[moveid: string]: MoveData} = {
 		name: "Clot",
 		pp: 1,
 		priority: 0,
-		flags: {},
+		flags: {protect: 1, mirror: 1},
 		target: "normal",
 		type: "Poison",
 		secondary: {
@@ -23374,53 +23376,36 @@ export const Moves: {[moveid: string]: MoveData} = {
 	},
 	frenzy: {
 		num: 3020,
-		accuracy: true,
-		basePower: 0,
-		category: "Status",
+		accuracy: 107,
+		basePower: 77,
+		category: "Physical",
 		name: "Frenzy",
-		pp: 1,
+		pp: 7,
 		priority: 0,
-		flags: {},
-		target: "self",
+		flags: {protect: 1, mirror: 1},
+		target: "normal",
 		type: "Normal",
-		secondary: {},
-		volatileStatus: "frenzy",
-		condition: {
-			duration: 3,
+		secondary: {
+			chance: 100,
+			self: {
+				boosts: {
+					atk: 1,
+				},
+			},
 		},
 	},
 	lucky: {
 		num: 3021,
-		accuracy: true,
-		basePower: 0,
-		category: "Status",
+		accuracy: 107,
+		basePower: 77,
+		category: "Physical",
 		name: "Lucky",
-		pp: 1,
+		pp: 7,
 		priority: 0,
-		flags: {},
-		target: "self",
+		flags: {protect: 1, mirror: 1},
+		target: "normal",
 		type: "Normal",
 		secondary: {},
-		volatileStatus: 'lucky',
-		condition: {
-			duration: 2,
-			onStart(pokemon, source, effect) {
-				if (effect && (['imposter', 'psychup', 'transform'].includes(effect.id))) {
-					this.add('-start', pokemon, 'move: Lucky', '[silent]');
-				} else {
-					this.add('-start', pokemon, 'move: Lucky');
-				}
-			},
-			onRestart(pokemon) {
-				this.effectState.duration = 2;
-				this.add('-start', pokemon, 'move: Lucky');
-			},
-			onModifyCritRatio(critRatio) {
-				return 5;
-			},
-			onEnd(pokemon) {
-				this.add('-end', pokemon, 'move: Lucky', '[silent]');
-			},
-		},
+		willCrit: true,
 	}
 };
