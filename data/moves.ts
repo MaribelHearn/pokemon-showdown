@@ -22917,11 +22917,11 @@ export const Moves: {[moveid: string]: MoveData} = {
 				}
 				else if (rng < 50.1) {
 					this.actions.useMove('ruin', target);
-					this.actions.useMove('ruin2', target);
+					//this.actions.useMove('ruin2', target);
 				}
 				else {
 					this.actions.useMove('clot', target);
-					this.actions.useMove('clot2', target);
+					//this.actions.useMove('clot2', target);
 				}
 			}
 			else { // Grandma
