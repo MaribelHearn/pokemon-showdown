@@ -22939,10 +22939,8 @@ export const Moves: {[moveid: string]: MoveData} = {
 		onModifyType(move, pokemon) {
 			if (pokemon.species.name === 'Grandmatriarch') {
 				move.type = 'Poison';
-				move.name = 'Wrath Cookie';
 			} else {
 				move.type = 'Normal';
-				move.name = 'Golden Cookie';
 			}
 		},
 	},
