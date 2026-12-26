@@ -4748,7 +4748,7 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 				}
 			} else {
 				if (pokemon.species.forme === 'Samus') {
-					pokemon.formeChange(pokemon.set.species);
+					pokemon.formeChange(pokemon.baseSpecies.baseSpecies);
 				}
 			}
 		},
@@ -4761,7 +4761,7 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 				}
 			} else {
 				if (pokemon.species.forme === 'Samus') {
-					pokemon.formeChange(pokemon.set.species);
+					pokemon.formeChange(pokemon.baseSpecies.baseSpecies);
 				}
 			}
 		},

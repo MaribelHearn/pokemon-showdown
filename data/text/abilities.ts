@@ -1985,7 +1985,7 @@ export const AbilitiesText: {[k: string]: AbilityText} = {
 	},
 	armordamage: {
 		name: "Armor Damage",
-		desc: "If this Pokemon is Samus, she changes to her Zero Suit if it has 1/2 or less of its maximum HP, and changes to Samus if it has more than 1/2 its maximum HP. This check is done on switch-in and at the end of each turn. As Samus, she cannot become affected by non-volatile status conditions. Moongeist Beam, Sunsteel Strike, and the Mold Breaker, Teravolt, and Turboblaze Abilities cannot ignore this Ability.",
+		desc: "If this Pokemon is Samus, she changes to her Zero Suit if she has 1/2 or less of her maximum HP, and changes to Samus if she has more than 1/2 her maximum HP. This check is done on switch-in and at the end of each turn. As Samus, she cannot become affected by non-volatile status conditions. Moongeist Beam, Sunsteel Strike, and the Mold Breaker, Teravolt, and Turboblaze Abilities cannot ignore this Ability.",
 		shortDesc: "If Samus, switch-in/end of turn she changes to Zero Suit Samus at 1/2 max HP or less, else Samus.",
 
 		transform: "[POKEMON] donned her Varia Suit!",
