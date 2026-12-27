@@ -834,7 +834,10 @@ export const commands: Chat.ChatCommands  = {
         }
 
         const nature = Dex.natures.get(random(Dex.data.Natures)).name;
-        const item = Dex.items.get(random(Dex.data.Items));
+        const filteredItems = Object.keys(Dex.data.Items).filter(function notCAP(id) {
+            return Dex.items.get(id).isNonstandard !== 'CAP';
+        });
+        const item = Dex.items.get(random(filteredItems));
 
         let pokemonId = pokemon.isNonstandard !== 'Fundex' && pokemon.forme.length > 0 ? pokemon.name.toLowerCase() : pokemon.id;
 
