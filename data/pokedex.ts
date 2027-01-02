@@ -17651,7 +17651,7 @@ export const Pokedex: {[speciesid: string]: SpeciesData} = {
 		baseStats: {hp: 80, atk: 90, def: 125, spa: 50, spd: 80, spe: 80},
 		abilities: {0: "Technician", 1: "Sand Rush", H: "Steelworker"},
 		weightkg: 90,
-		color: "Blue",
+		color: "Red",
 		tags: ["Fundex Non-Legendary"],
 		eggGroups: ["Undiscovered"],
 	},
